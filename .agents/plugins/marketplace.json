@@ -1,0 +1,20 @@
+{
+  "name": "zshot",
+  "interface": {
+    "displayName": "ZShot"
+  },
+  "plugins": [
+    {
+      "name": "zshot",
+      "source": {
+        "source": "local",
+        "path": "./plugins/zshot"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
