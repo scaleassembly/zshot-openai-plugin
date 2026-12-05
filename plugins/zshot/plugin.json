@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zshot",
-  "version": "0.68.1",
-  "description": "Browse the web and capture pages with the zshot CLI: screenshots, video, Markdown, web archives, performance profiles and agent-driven navigation.",
+  "version": "0.69.0",
+  "description": "Browse the web and capture pages with the zshot CLI: screenshots, video, Markdown, web archives, performance profiles, and agent-driven navigation.",
   "author": {
     "name": "Scale Assembly",
     "url": "https://zshot-cli.com"
@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "ZShot",
         "shortDescription": "Browse the web and capture pages",
-        "longDescription": "ZShot drives a real browser from the zshot CLI. It searches, follows links, fills web and PDF forms, and captures pages as screenshots, video, Markdown, web archives and performance profiles.",
+        "longDescription": "ZShot drives a real browser via the zshot CLI. It searches, follows links, fills web and PDF forms, and captures pages as screenshots, video, Markdown, web archives, and performance profiles.",
         "developerName": "Scale Assembly",
         "category": "Productivity",
         "capabilities": ["Browse the web", "Capture pages"],
@@ -25,8 +25,8 @@
         "termsOfServiceURL": "https://zshot-cli.com/support/eula/",
         "defaultPrompt": [
           "Use ZShot to take a full-page screenshot of https://example.com.",
-          "Use ZShot to read this page as Markdown.",
-          "Use ZShot to archive this site as a WACZ."
+          "Use ZShot to read https://example.com as Markdown.",
+          "Use ZShot to archive https://example.com as a WACZ web archive."
         ],
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/logo.png"
