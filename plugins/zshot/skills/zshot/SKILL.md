@@ -13,7 +13,7 @@ description: >-
 license: Proprietary. Run `zshot --open-source-licenses` for bundled OSS terms.
 metadata:
   source: zshot --install-skill
-  version: "0.69.1"
+  version: "0.69.2"
 ---
 
 # zshot
@@ -79,7 +79,7 @@ zshot https://example.com -t markdown
 | Extract readable text | Markdown | [references/content.md](references/content.md) |
 | Capture rendered DOM or offline bundle | HTML / MHTML | [references/structure.md](references/structure.md) |
 | Archive or crawl a site for replay or SQL | WARC / WACZ / SQLite | [references/archival.md](references/archival.md) |
-| Find broken links and missing anchors | SQLite crawl + `scripts/linkcheck.sql` | [references/link-check.md](references/link-check.md) |
+| Find broken links and missing anchors | SQLite crawl + `link_problems` view | [references/link-check.md](references/link-check.md) |
 | Browse, fill forms, upload, download, fill PDFs | navigator session | [references/agent-navigation.md](references/agent-navigation.md), then [references/navigation-sessions.md](references/navigation-sessions.md) or [references/navigation-stdio.md](references/navigation-stdio.md) |
 | Record/replay QA tests with video evidence | navigator session + `--cdp` | The navigator files above, then [references/qa-test.md](references/qa-test.md) |
 | Run Playwright, Puppeteer, or WebDriver on zshot | `--cdp` | [references/cdp.md](references/cdp.md) |

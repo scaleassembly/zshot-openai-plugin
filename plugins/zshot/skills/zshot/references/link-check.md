@@ -1,7 +1,7 @@
 # Link check (SQLite crawl)
 
 Find broken pages, unreached URLs, and missing anchors by crawling a site into
-SQLite and running one query.
+SQLite and reading its `link_problems` view.
 
 > Crawling and SQLite output require a Pro license.
 
@@ -18,11 +18,10 @@ Pages at the max `--crawl-link-depth` do not record outgoing links; verify
 
 ## 2. Find broken links
 
-Run `scripts/linkcheck.sql`, which sits in this skill's directory beside
-`SKILL.md`. It needs the `sqlite3` CLI.
+Read the `link_problems` view with any SQLite 3.41 or later client:
 
 ```sh
-sqlite3 -header -column site.sqlite < scripts/linkcheck.sql
+sqlite3 -header -column site.sqlite "SELECT * FROM link_problems"
 ```
 
 Each row reports `(page, link, problem)`:
@@ -49,6 +48,7 @@ WHERE l.target_page_id = (SELECT id FROM pages WHERE requested_url = 'https://do
 ## Schema and crawl flags
 
 Tables: `pages`, `resources`, `payloads`, `page_resources`, `links`, `headers`.
+Views include `link_problems`.
 Full schema: https://zshot-cli.com/schemas/sqlite/latest.sql.
 
 - `--crawl-allow-url <GLOB>` / `--crawl-deny-url <GLOB>` — filter discovered URLs.

@@ -31,7 +31,7 @@ sqlite3 site.sqlite "SELECT p.url, snippet(pages_fts, 1, '[', ']', '…', 10)
 
 Tables: `pages`, `resources`, `payloads`, `page_resources`, `links`, `headers`
 (lowercased names), plus FTS tables `pages_fts` and `payloads_fts`. Views:
-`page_summary`, `page_resources_v`, `revisits_v`. Full schema:
+`page_summary`, `page_resources_v`, `revisits_v`, `link_problems`. Full schema:
 https://zshot-cli.com/schemas/sqlite/latest.sql.
 
 ## Crawling flags (Pro)
