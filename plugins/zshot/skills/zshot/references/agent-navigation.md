@@ -55,6 +55,10 @@ A reply that does not parse is asked again with the reason appended.
   `@chooser` when a button opened a file chooser).
 - `FILL_FORM FORM0` — fills several fields at once, then clicks the form's
   submit button. See [Filling a form](#filling-a-form).
+- `REQUEST_CREDENTIALS FORM0` — asks the user's query helper for the form's
+  credentials; zshot types what is granted without submitting. Offered only
+  when a query helper is configured. See
+  [Data, credentials, uploads, and downloads](#data-credentials-uploads-and-downloads).
 - `PRESS_KEY Key` — sends a key or combo (`Tab`, `Shift+Tab`, `Enter`, `Escape`,
   `Control+A`) to the focused element.
 - `KEY_DOWN Key` / `KEY_UP Key` — hold a modifier across clicks/keys; released
@@ -121,9 +125,22 @@ Applies to all navigator types:
   task facts shown in every frame under `## Your Data`; reference exact values
   with `data:NAME` (nested JSON uses dot notation). Names are case-insensitive and
   shown in lowercase: `Release.EN-US` is listed, and filled, as `release.en-us`.
-- `--navigator-credential "k=v"`, `--navigator-credential-env "k=ENV"` (CLI only),
-  `--navigator-credential-helper "k=CMD|URL"` — secrets filled by name, scoped to
-  the start site unless `--navigator-credential-origin "k=glob"` widens them.
+- Credentials are secrets zshot types for you; you see `credential:NAME`, never
+  the value. They are scoped to the start site unless
+  `--navigator-credential-origin "k=glob"` widens them. Four sources:
+  - `--navigator-credential "k=v"` — a value given up front.
+  - `--navigator-credential-env "k=ENV"` (CLI only) — read from an environment
+    variable.
+  - `--navigator-credential-helper "k=CMD|URL"` — a named credential a command
+    or HTTPS endpoint resolves when it is typed, as `op read` does.
+  - `--navigator-credential-query-helper "CMD|URL"` — one helper asked mid-session
+    for credentials not given up front. `REQUEST_CREDENTIALS` sends it the
+    form's site, page, submit URL and fields; it answers with values for any of
+    them, and may hold the call while a person approves
+    (`--navigator-credential-query-timeout`, default 120 s).
+- When a page needs a credential you were not given: choose
+  `REQUEST_CREDENTIALS` if it is offered. Otherwise ask the user to supply it
+  through one of the sources above.
 - `--navigator-file "name=PATH|data:…|https://…"` — files for `ATTACH_FILE`.
 - `--navigator-reference "Title=PATH|URL|data:…"` — reference documents for
   `READ_REFERENCE`.
