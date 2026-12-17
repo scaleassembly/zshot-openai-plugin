@@ -138,6 +138,11 @@ Applies to all navigator types:
     form's site, page, submit URL and fields; it answers with values for any of
     them, and may hold the call while a person approves
     (`--navigator-credential-query-timeout`, default 120 s).
+- `--navigator-passkey-helper "CMD|URL"` (CLI only) — one helper that answers
+  the page's passkey requests as the authenticator, on the start URL's site or
+  the sites of a `--navigator-credential-origin "glob"` rule. Choose the page's
+  passkey sign-in and the helper signs; your next frame says how the request
+  ended, with the helper's message when it declined.
 - When a page needs a credential you were not given: choose
   `REQUEST_CREDENTIALS` if it is offered. Otherwise ask the user to supply it
   through one of the sources above.
