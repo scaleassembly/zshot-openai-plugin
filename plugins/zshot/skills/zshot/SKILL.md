@@ -13,13 +13,46 @@ description: >-
 license: Proprietary. Run `zshot --open-source-licenses` for bundled OSS terms.
 metadata:
   source: zshot --install-skill
-  version: "0.71.0"
+  version: "0.71.1"
 ---
 
 # zshot
 
 `zshot` renders URLs and local HTML files in headless Chromium. Use it whenever
 a task needs the rendered page rather than raw HTTP source.
+
+## Run zshot outside the command sandbox
+
+On macOS the CLI cannot start Chromium inside an agent's command sandbox, since
+macOS refuses Chromium the sandbox and Mach services it sets up for itself. The
+run exits with code 5 and prints one of:
+
+```
+Environment setup failed: The macOS sandbox zshot is running in does not let the browser start; run zshot outside the sandbox. …
+Environment setup failed: zshot is running in a macOS sandbox, where the browser cannot start a sandbox of its own; pass --no-sandbox
+```
+
+An `ERROR zshot::history` line about a read-only `history.sqlite` may follow.
+
+Start outside the sandbox on the first call:
+
+- With a `zshot` MCP server connected, use its tools. The server runs outside
+  the sandbox and needs no approval.
+- In Claude Code, run `zshot` with the Bash tool's
+  `dangerouslyDisableSandbox: true`; the user approves it. To skip the prompt,
+  the user adds `"zshot *"` to `sandbox.excludedCommands` and
+  `"Bash(zshot *)"` to `permissions.allow` in their settings. Run `zshot` as
+  the call's only command, with `-f` for output: a `cd`, redirection, subshell
+  or command substitution keeps the call sandboxed.
+- In Codex, run `zshot` with `sandbox_permissions: "require_escalated"` and a
+  `justification`; the user approves it. To skip the prompt, the user adds
+  `prefix_rule(pattern = ["zshot"], decision = "allow")` to
+  `~/.codex/rules/default.rules`.
+- Gemini CLI sandboxes the whole session: the user restarts it without
+  `--sandbox` or `GEMINI_SANDBOX`.
+
+In an unattended run nobody can approve an unsandboxed command. When zshot
+cannot start, report the error and the setting above that lets it run.
 
 ## Default workflow for browsing tasks
 
@@ -61,8 +94,8 @@ zshot [OPTIONS] <URL> -f <OUTPUT_FILE>
   for stdout. Without `-f`, text formats (`markdown`, `txt`, `html`, `axtree`,
   `llm_text`, `llm_json`, `goal`) write to stdout; binary formats write to a
   printed `zshot-*` path.
-- `-t, --output-type <TYPE>`: overrides format detection when an extension is
-  ambiguous or omitted.
+- `-t, --output-type <TYPE>`, alias `--format`: overrides format detection when
+  an extension is ambiguous or omitted.
 
 ```sh
 zshot https://example.com -f shot.png
@@ -90,7 +123,7 @@ zshot https://example.com -t markdown
 If a `zshot` MCP server is connected, prefer its tools for standalone captures
 so results return inline without temp files:
 
-- `zshot:render` — takes `url` and optional `output_type` (`png`, `jpg`, `webp`,
+- `zshot:render` — takes `url` and optional `output_type`, alias `format` (`png`, `jpg`, `webp`,
   `pdf`, `gif`, `webm`, `mp4`, `har`, `trace`, `pprof_cpu`, `pprof_memory`,
   `axtree`, `markdown`, `html`, `mhtml`, `warc`, `wacz`, `sqlite`, `astc`,
   `ktx`; setting `navigate` defaults `output_type` to `goal`). Returns images
@@ -111,10 +144,6 @@ Most CLI flags map directly to `render` parameters with snake_case names. Key
 differences: `--header` → `header` array, `--cookie` → `cookie` array,
 `--no-fail` → `fail` (default `true`), `--emulate-mobile-device` →
 `emulate_mobile`, `-x`/`-y` → `browser_width`/`browser_height`.
-
-On macOS the CLI cannot start its browser inside a sandboxed shell, such as a
-coding agent's command sandbox, and says so. Use the MCP tools there, or run
-the command outside the sandbox.
 
 ## Common flags
 

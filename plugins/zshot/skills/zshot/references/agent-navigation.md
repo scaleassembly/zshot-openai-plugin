@@ -55,9 +55,10 @@ A reply that does not parse is asked again with the reason appended.
   `@chooser` when a button opened a file chooser).
 - `FILL_FORM FORM0` — fills several fields at once, then clicks the form's
   submit button. See [Filling a form](#filling-a-form).
-- `REQUEST_CREDENTIALS FORM0` — asks the user's query helper for the form's
-  credentials; zshot types what is granted without submitting. Offered only
-  when a query helper is configured. See
+- `REQUEST_CREDENTIALS FORM0`, or `REQUEST_CREDENTIALS @e21` naming one of the
+  form's fields — asks the user's query helper for the form's credentials;
+  zshot types what is granted without submitting. Offered only when a query
+  helper is configured. See
   [Data, credentials, uploads, and downloads](#data-credentials-uploads-and-downloads).
 - `PRESS_KEY Key` — sends a key or combo (`Tab`, `Shift+Tab`, `Enter`, `Escape`,
   `Control+A`) to the focused element.
