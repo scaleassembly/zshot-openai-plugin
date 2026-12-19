@@ -58,7 +58,8 @@ A reply that does not parse is asked again with the reason appended.
 - `REQUEST_CREDENTIALS FORM0`, or `REQUEST_CREDENTIALS @e21` naming one of the
   form's fields — asks the user's query helper for the form's credentials;
   zshot types what is granted without submitting. Offered only when a query
-  helper is configured. See
+  helper is configured. Split one-time code boxes are one field, and a granted
+  code goes one character to each box. See
   [Data, credentials, uploads, and downloads](#data-credentials-uploads-and-downloads).
 - `PRESS_KEY Key` — sends a key or combo (`Tab`, `Shift+Tab`, `Enter`, `Escape`,
   `Control+A`) to the focused element.
