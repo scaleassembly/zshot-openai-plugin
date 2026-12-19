@@ -13,7 +13,7 @@ description: >-
 license: Proprietary. Run `zshot --open-source-licenses` for bundled OSS terms.
 metadata:
   source: zshot --install-skill
-  version: "0.71.1"
+  version: "0.71.2"
 ---
 
 # zshot
