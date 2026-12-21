@@ -33,13 +33,14 @@ npm install -g @zshot/cli
 zshot --container https://example.com -f shot.png
 ```
 
-`npm install -g zshot` and `npx zshot` install the same package.
+`npx @zshot/cli` runs zshot without installing it.
 
 Give sandboxes full outbound network access so zshot can load target pages.
 If the sandbox routes traffic through an HTTP proxy, page loads pick it up
 from `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY`, and `NO_PROXY`; also pass
 `--proxy-non-browser-requests` so license checks and `robots.txt` fetches
-use the proxy too.
+use the proxy too. "The proxy refused the connection to HOST" means the
+sandbox's proxy does not allow that host: tell the user instead of retrying.
 
 Setting `ZSHOT_CONTAINER=1` and `ZSHOT_PROXY_NON_BROWSER_REQUESTS=1` in the
 workspace environment replaces `--container` and
