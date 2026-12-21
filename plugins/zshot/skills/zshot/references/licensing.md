@@ -33,6 +33,8 @@ npm install -g @zshot/cli
 zshot --container https://example.com -f shot.png
 ```
 
+`npm install -g zshot` and `npx zshot` install the same package.
+
 Give sandboxes full outbound network access so zshot can load target pages.
 If the sandbox routes traffic through an HTTP proxy, page loads pick it up
 from `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY`, and `NO_PROXY`; also pass
