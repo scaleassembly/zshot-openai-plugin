@@ -13,7 +13,7 @@ description: >-
 license: Proprietary. Run `zshot --open-source-licenses` for bundled OSS terms.
 metadata:
   source: zshot --install-skill
-  version: "0.71.6"
+  version: "0.72.0"
 ---
 
 # zshot
@@ -23,13 +23,12 @@ a task needs the rendered page rather than raw HTTP source.
 
 ## Run zshot outside the command sandbox
 
-On macOS the CLI cannot start Chromium inside an agent's command sandbox, since
-macOS refuses Chromium the sandbox and Mach services it sets up for itself. The
-run exits with code 5 and prints one of:
+An agent's command sandbox usually refuses what Chromium needs to start: always
+on macOS, and on Linux in Claude Code or in Codex with network access off. The
+run exits with code 5 and prints the reason and the way out:
 
 ```
 Environment setup failed: The macOS sandbox zshot is running in does not let the browser start; run zshot outside the sandbox. …
-Environment setup failed: zshot is running in a macOS sandbox, where the browser cannot start a sandbox of its own; pass --no-sandbox
 ```
 
 An `ERROR zshot::history` line about a read-only `history.sqlite` may follow.
@@ -53,6 +52,10 @@ Start outside the sandbox on the first call:
 
 In an unattended run nobody can approve an unsandboxed command. When zshot
 cannot start, report the error and the setting above that lets it run.
+
+Pass `--agent-sandbox` on every run, or set `ZSHOT_AGENT_SANDBOX=1` for a
+host-started MCP server. In a container or command sandbox it adapts to the
+container, proxy, and temporary directory; elsewhere it changes nothing.
 
 ## Default workflow for browsing tasks
 

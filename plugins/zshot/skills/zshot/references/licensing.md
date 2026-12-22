@@ -30,22 +30,20 @@ there directly. A license allows 10 active 30-day leases.
 
 ```sh
 npm install -g @zshot/cli
-zshot --container https://example.com -f shot.png
+zshot --agent-sandbox https://example.com -f shot.png
 ```
 
 `npx @zshot/cli` runs zshot without installing it.
 
 Give sandboxes full outbound network access so zshot can load target pages.
 If the sandbox routes traffic through an HTTP proxy, page loads pick it up
-from `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY`, and `NO_PROXY`; also pass
-`--proxy-non-browser-requests` so license checks and `robots.txt` fetches
-use the proxy too. "The proxy refused the connection to HOST" means the
-sandbox's proxy does not allow that host: tell the user instead of retrying.
+from `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY`, and `NO_PROXY`. With
+`--agent-sandbox`, license checks and `robots.txt` fetches use the proxy too.
+"The proxy refused the connection to HOST" means the sandbox's proxy does not
+allow that host: tell the user instead of retrying.
 
-Setting `ZSHOT_CONTAINER=1` and `ZSHOT_PROXY_NON_BROWSER_REQUESTS=1` in the
-workspace environment replaces `--container` and
-`--proxy-non-browser-requests` on every run and applies to host-started
-zshot MCP servers as well.
+Setting `ZSHOT_AGENT_SANDBOX=1` in the workspace environment replaces
+`--agent-sandbox` on every run, including host-started zshot MCP servers.
 
 A sandbox has its own timezone and locale, often UTC and `C`, and pages render
 dates, numbers, and language by them. Unless the user says otherwise, give the

@@ -42,9 +42,10 @@ https://zshot-cli.com/schemas/sqlite/latest.sql.
 - `--crawl-url-is-sitemap` — crawl every URL in an XML or text sitemap.
 - `--crawl-concurrency <N>` — parallel browsers sharing cache and cookies; defaults to CPU count.
 - `--crawl-delay <SECS>` — minimum delay between loads on one host; default `1`,
-  honors longer `robots.txt` `Crawl-delay`.
+  or a longer `robots.txt` `Crawl-delay`. A given value overrides robots.txt.
 - Honors `robots.txt`, `nofollow`, `noindex`, and `noarchive`; linked downloads
-  are captured into the archive.
+  are captured into the archive. A refusal names `--skip-robot-instructions`; pass
+  it only when the user asks to continue.
 - Text, Markdown, image and PDF pages are archived as pages with their own
   response as the document; links in a Markdown page are followed.
 
