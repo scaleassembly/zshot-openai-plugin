@@ -13,7 +13,7 @@ description: >-
 license: Proprietary. Run `zshot --open-source-licenses` for bundled OSS terms.
 metadata:
   source: zshot --install-skill
-  version: "0.72.2"
+  version: "0.73.0"
 ---
 
 # zshot
@@ -103,6 +103,7 @@ zshot [OPTIONS] <URL> -f <OUTPUT_FILE>
 ```sh
 zshot https://example.com -f shot.png
 zshot https://example.com -t markdown
+zshot https://example.com/post -t markdown --reader-mode
 ```
 
 ## Task reference
@@ -112,7 +113,7 @@ zshot https://example.com -t markdown
 | Screenshot, PDF, GIF, video, or GPU texture | PNG / JPEG / WebP / PDF / GIF / WebM / MP4 / ASTC / KTX | [references/screenshot.md](references/screenshot.md) |
 | Network, CPU, memory profiling, or console logs | HAR / trace / pprof / `--log-level info` | [references/performance.md](references/performance.md) |
 | Accessibility audit or vision simulation | AXTree / axe audit / `--emulate-vision-deficiency` | [references/accessibility.md](references/accessibility.md) |
-| Extract readable text | Markdown | [references/content.md](references/content.md) |
+| Read an article, documentation or a post; extract readable text | Markdown with `--reader-mode` | [references/content.md](references/content.md) |
 | Capture rendered DOM or offline bundle | HTML / MHTML | [references/structure.md](references/structure.md) |
 | Archive or crawl a site for replay or SQL | WARC / WACZ / SQLite | [references/archival.md](references/archival.md) |
 | Find broken links and missing anchors | SQLite crawl + `link_problems` view | [references/link-check.md](references/link-check.md) |
@@ -152,6 +153,8 @@ differences: `--header` → `header` array, `--cookie` → `cookie` array,
 
 - `-x, --browser-width <W>` / `-y, --browser-height <H>` — viewport, default 1920×1080.
 - `--full-page` — capture full scrollable height.
+- `--reader-mode` — output the page's article without navigation, ads and sidebars. Use it to
+  read an article, documentation or a post as text, an image or a PDF.
 - `--device <NAME>` — emulate a preset from `zshot --device-list`.
 - `--wait-for <BOUNDARY>` — `load` (default), `networkidle0`, seconds like `2.5`,
   `css:.selector`, `js:eventName`, `text:Report ready` once the page shows that text, or

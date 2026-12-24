@@ -13,6 +13,9 @@ replay or SQL analysis.
   exchanges, revisit status, and discovered links.
 - `--archive-cdx <PATH>` — write a CDXJ index alongside a WARC for pywb.
 - `--warc <PATH>` / `--sqlite <PATH>` — write an archive alongside another output.
+- `--reader-mode` — keep each page's article as its text, without navigation, ads and
+  sidebars, to search or read a crawl of articles or documentation. The HTML,
+  screenshot, links and responses stay the page's own.
 
 ## Quick examples
 
@@ -22,9 +25,9 @@ zshot https://example.com -f site.wacz
 zshot https://example.com -f site.wacz --crawl-links --crawl-link-depth 2
 zshot https://example.com/sitemap.xml -f site.warc.gz --crawl-url-is-sitemap
 
-zshot https://example.com -f site.sqlite --crawl-links
+zshot https://example.com -f site.sqlite --crawl-links --reader-mode
 sqlite3 site.sqlite "SELECT p.url, snippet(pages_fts, 1, '[', ']', '…', 10)
-  FROM pages_fts JOIN pages p ON p.id = pages_fts.rowid WHERE pages_fts MATCH 'pricing'"
+  FROM pages_fts JOIN pages p ON p.id = pages_fts.rowid WHERE pages_fts MATCH 'text:pricing'"
 ```
 
 ## Querying a SQLite archive

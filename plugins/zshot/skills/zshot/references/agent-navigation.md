@@ -67,6 +67,8 @@ A reply that does not parse is asked again with the reason appended.
   on navigation. `FILL` is withheld while keys are held.
 - `NOTE text` — persists up to 20 notes (max 2,000 chars each) across frames
   and into `--llm-format-model` extraction. Costs no step.
+- `READ` — the page's text as Markdown, for the next frame. With `--reader-mode` it is
+  the page's article alone.
 - `READ_REFERENCE N` / `ADD_REFERENCE @e7` — inspect or save references (costs
   no step, up to 4 per step; after 3 consecutive reading steps, pauses 5 steps).
   Reply `NOTE …` or `SKIP_NOTE` after reading.

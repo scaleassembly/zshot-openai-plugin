@@ -23,11 +23,14 @@ zshot https://example.com -f mobile.png --device "iPhone 12"
 zshot https://example.com -f hero.png --image-selector "#hero"
 zshot https://example.com -f shot.png --wait-for "css:.chart-loaded"
 zshot https://example.com -f shot.jpg --image-width 1000
+zshot https://example.com/post -f post.pdf --reader-mode
 ```
 
 ## Useful flags
 
 - `--full-page` — capture entire scrollable height.
+- `--reader-mode` — show the page's article in a clean layout, in an image, a PDF or a video. A
+  page with no article is captured as it is.
 - `--image-selector <CSS>` — crop to a single matched element.
 - `--image-width <PX>` / `--image-height <PX>` — output dimensions.
 - `--image-transparent-background` — preserve transparent backgrounds in
@@ -45,6 +48,10 @@ zshot https://example.com -f loop.gif --image-duration 5 --image-framerate 10
 
 ```sh
 zshot https://example.com -f clip.webm --video-duration 5
+
+# Scroll through an article in reader mode
+zshot https://example.com/post -f post.webm --reader-mode --video-duration 10 \
+  --javascript 'setInterval(() => scrollBy(0, 2), 16)'
 ```
 
 - Flags: `--video-duration <SECONDS>`, `--video-framerate <FPS>`,
