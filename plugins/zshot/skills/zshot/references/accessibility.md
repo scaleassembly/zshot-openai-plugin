@@ -9,18 +9,20 @@ headings, landmarks, and form labels, or simulate vision deficiencies.
 
 ```sh
 zshot https://example.com -f page.axtree.json
-zshot https://example.com -f page.json -t axtree
+zshot https://example.com -f page.json -t axtree_json
+zshot https://example.com -f page.axtree.txt
 zshot https://example.com -f page.axtree.json --wait-for "css:main"
 ```
 
-`.axtree.json` selects AXTree automatically; otherwise pass `-t axtree`.
+`.axtree.json` selects `axtree_json` and `.axtree.txt` selects `axtree`.
 Includes hidden accessibility nodes by default; pass `--axtree-only-visible`
 for visible elements only.
 
 ## Output structure
 
-JSON array of accessibility nodes containing `role`, `name`, `description`,
-`value`, state flags, and nested children.
+`axtree_json` is an object with `page_title`, `url` and `roots`. Each node holds a
+`ref` and `role`, and where it has them `name`, `value`, `url`, `state`, `attrs`,
+`bounds` and nested `children`.
 
 Audit checklist:
 - Interactive controls (`button`, `link`, `textbox`) with empty `name`.

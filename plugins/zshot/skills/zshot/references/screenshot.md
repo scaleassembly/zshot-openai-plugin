@@ -19,7 +19,7 @@ Capture rendered visual output of a viewport, element, or full page.
 zshot https://example.com -f shot.png
 zshot https://example.com -f full.png --full-page
 zshot https://example.com -f shot.png -x 1280 -y 800 --device-scale-factor 2
-zshot https://example.com -f mobile.png --device "iPhone 12"
+zshot https://example.com -f mobile.png --device iPhone12
 zshot https://example.com -f hero.png --image-selector "#hero"
 zshot https://example.com -f shot.png --wait-for "css:.chart-loaded"
 zshot https://example.com -f shot.jpg --image-width 1000

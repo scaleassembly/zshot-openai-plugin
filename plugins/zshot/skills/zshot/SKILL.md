@@ -13,7 +13,7 @@ description: >-
 license: Proprietary. Run `zshot --open-source-licenses` for bundled OSS terms.
 metadata:
   source: zshot --install-skill
-  version: "0.73.0"
+  version: "0.74.0"
 ---
 
 # zshot
@@ -127,12 +127,14 @@ zshot https://example.com/post -t markdown --reader-mode
 If a `zshot` MCP server is connected, prefer its tools for standalone captures
 so results return inline without temp files:
 
-- `zshot:render` — takes `url` and optional `output_type`, alias `format` (`png`, `jpg`, `webp`,
-  `pdf`, `gif`, `webm`, `mp4`, `har`, `trace`, `pprof_cpu`, `pprof_memory`,
-  `axtree`, `markdown`, `html`, `mhtml`, `warc`, `wacz`, `sqlite`, `astc`,
-  `ktx`; setting `navigate` defaults `output_type` to `goal`). Returns images
-  inline, text as text, HAR/AXTree/JSON under `result`, and large/binary files
-  as `zshot://render/…` resource links.
+- `zshot:render` — takes `url` and optional `output_type`, alias `format`: `png`,
+  `jpg`, `webp`, `jpegxl`, `tiff`, `bmp`, `gif`, `avif`, `apng`, `astc`, `ktx`,
+  `pdf`, `webm`, `mkv`, `mp4`, `markdown`, `txt`, `html`, `mhtml`, `axtree`,
+  `axtree_json`, `llm_text`, `llm_json`, `goal`, `har`, `warc`, `wacz`, `sqlite`,
+  `trace`, `pprof_cpu`, `pprof_memory` or `download`. The default is `png`, `goal`
+  with `navigate`, or `wacz` for a crawl. Returns images inline, text as text,
+  HAR, `axtree_json` and `llm_json` under `result`, and binary files or images over
+  768 KiB as `zshot://render/…` resource links.
 - `zshot:session_start`, `zshot:session_act`, `zshot:session_finish` — drive a
   navigator session step by step, as
   [references/navigation-sessions.md](references/navigation-sessions.md)
@@ -154,7 +156,7 @@ differences: `--header` → `header` array, `--cookie` → `cookie` array,
 - `-x, --browser-width <W>` / `-y, --browser-height <H>` — viewport, default 1920×1080.
 - `--full-page` — capture full scrollable height.
 - `--reader-mode` — output the page's article without navigation, ads and sidebars. Use it to
-  read an article, documentation or a post as text, an image or a PDF.
+  read an article, documentation or a post as text, image, video or PDF.
 - `--device <NAME>` — emulate a preset from `zshot --device-list`.
 - `--wait-for <BOUNDARY>` — `load` (default), `networkidle0`, seconds like `2.5`,
   `css:.selector`, `js:eventName`, `text:Report ready` once the page shows that text, or
@@ -190,7 +192,7 @@ profile cookies as secrets and delete them when done. Over MCP and HTTP, use
 ```sh
 zshot --help            # categories
 zshot --help <category> # ZShot, Browser, Document, Image, Video, Archive, Security, Navigator, Server, Diagnostics
-zshot --help all        # all flags with license tiers
+zshot --help all        # all flags and formats, and which your license includes
 zshot --agent-help      # concise agent overview
 ```
 

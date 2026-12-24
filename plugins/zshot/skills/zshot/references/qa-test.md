@@ -23,7 +23,7 @@ zshot --navigate "Add the blue mug to the cart and check out as the test user" \
 
 - `--navigator-type stdio` lets you drive; pass a model connection such as
   `anthropic` to delegate.
-- `--navigator-goal` (`css:`, `text:`, `url:`, `regex:`, `js:`) sets an
+- `--navigator-goal` (`url:`, `css:`, `text:`, `notext:`, `regex:`, `js:`) sets an
   objective pass/fail check and becomes the script's final assertion.
 - `--navigator-captures-puppeteer` generates a Puppeteer script instead.
 - Recorded scripts store typed values, including credentials, in plain text; use

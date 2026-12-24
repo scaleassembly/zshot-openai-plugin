@@ -95,9 +95,9 @@ Exit `0` follows `DONE`, `9` follows `IMPOSSIBLE` (or `0` with
 
 ## `goal` output and `stdio` extraction
 
-- Omitting `-t`/`-f` on a navigation writes `goal` text (your lines after `DONE`,
-  or `OK` if empty). Under bare `stdio`, pass `-f result.goal.txt` since stdout
-  carries protocol frames.
+- Omitting `-t`/`-f` on a navigation writes `goal` text: your lines after `DONE`,
+  or `OK` if empty. Under bare `stdio`, stdout carries protocol frames, so the text
+  goes to a `zshot-*.goal.txt` file, or to the path `-f` names.
 - `--llm-format-model stdio` (inferred automatically when using a stdio navigator
   with `llm_text`/`llm_json`) sends a final extraction frame on the same channel
   so you can format the result with full session context.

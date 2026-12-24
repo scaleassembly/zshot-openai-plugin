@@ -135,10 +135,10 @@ Applies to all navigator types:
   - `--navigator-credential "k=v"` — a value given up front.
   - `--navigator-credential-env "k=ENV"` (CLI only) — read from an environment
     variable.
-  - `--navigator-credential-helper "k=CMD|URL"` — a named credential a command
-    or HTTPS endpoint resolves when it is typed, as `op read` does.
-  - `--navigator-credential-query-helper "CMD|URL"` — one helper asked mid-session
-    for credentials not given up front. `REQUEST_CREDENTIALS` sends it the
+  - `--navigator-credential-helper "k=CMD|URL"` (CLI only) — a command or URL that
+    provides a credential when requested, such as `op read`.
+  - `--navigator-credential-query-helper "CMD|URL"` (CLI only) — a command or URL
+    queried for the credentials a page needs, such as a password manager's autofill. `REQUEST_CREDENTIALS` sends it the
     form's site, page, submit URL and fields; it answers with values for any of
     them, and may hold the call while a person approves
     (`--navigator-credential-query-timeout`, default 120 s).
