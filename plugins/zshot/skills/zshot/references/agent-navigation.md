@@ -79,6 +79,8 @@ A reply that does not parse is asked again with the reason appended.
   element, or bring ref into view.
 - `POINTER_DOWN` / `POINTER_MOVE` / `POINTER_UP` with `@eN` or `x:y` — hover
   and drag; use `WAIT` between down and up to hold.
+- `GOTO_URL https://example.com/page` — open an address in place of the page.
+  Offered only with `--navigator-allows-goto-url`, for addresses in scope.
 - `NAVIGATE_TO_TAB N` / `NAVIGATE_TO_WINDOW N` — switch to an opened tab/window.
 - `DONE` — finish navigation and capture. `IMPOSSIBLE` — abort when the goal
   cannot be met. A session over MCP or HTTP ends with its finish call instead.
@@ -169,7 +171,9 @@ Applies to all navigator types:
 ## Scope and goals
 
 Scope defaults to the start origin; widen with `--navigator-initial-scope domain`
-or `--navigator-allow-url <GLOB>`. `--navigator-goal` (`url:`, `css:`, `text:`,
+or `--navigator-allow-url <GLOB>`. `--navigator-allows-goto-url` lets the navigator
+open an address in scope without a link to it; add `--navigator-allow-url '*'` for
+research across sites. `--navigator-goal` (`url:`, `css:`, `text:`,
 `notext:`, `regex:`, `js:`) ends the session automatically when matched.
 
 ## Recording video and replay scripts
