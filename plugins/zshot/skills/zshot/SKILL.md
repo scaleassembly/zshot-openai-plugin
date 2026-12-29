@@ -13,7 +13,7 @@ description: >-
 license: Proprietary. Run `zshot --open-source-licenses` for bundled OSS terms.
 metadata:
   source: zshot --install-skill
-  version: "0.75.2"
+  version: "0.75.3"
 ---
 
 # zshot
@@ -148,7 +148,8 @@ so results return inline without temp files:
 
 Most CLI flags map directly to `render` parameters with snake_case names. Key
 differences: `--header` → `header` array, `--cookie` → `cookie` array,
-`--no-fail` → `fail` (default `true`), `--emulate-mobile-device` →
+`--no-fail` → `fail: false` and `--no-fail=false` → `fail: true` (default `true`, or
+`false` with `navigate`), `--emulate-mobile-device` →
 `emulate_mobile`, `-x`/`-y` → `browser_width`/`browser_height`.
 
 ## Common flags

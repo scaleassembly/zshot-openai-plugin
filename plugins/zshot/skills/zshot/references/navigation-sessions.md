@@ -16,6 +16,8 @@ Each response returns the frame, any inline screenshot, `session`, and `seq`.
 - Pages opened in one session share its cookies. Start with
   `navigator_allows_goto_url: true` when you know the addresses to visit, such as
   several pages of one site, and open each with `GOTO_URL <address>`.
+- A page that answers with an HTTP error opens the session, and the frame states the
+  status. `fail: true` refuses it instead.
 - `session_act` takes `session`, `seq`, and `reply`. Stale `seq` values are
   no-ops returning the current frame.
 - An MCP session's frames after the first are compact, so keep each frame you are
