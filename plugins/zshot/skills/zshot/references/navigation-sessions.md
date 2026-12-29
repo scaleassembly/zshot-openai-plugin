@@ -13,6 +13,9 @@ Each response returns the frame, any inline screenshot, `session`, and `seq`.
 | Answer frame `seq` with one action | `zshot:session_act` | `POST /sessions/act` |
 | End and get the output | `zshot:session_finish` | `POST /sessions/finish` |
 
+- Pages opened in one session share its cookies. Start with
+  `navigator_allows_goto_url: true` when you know the addresses to visit, such as
+  several pages of one site, and open each with `GOTO_URL <address>`.
 - `session_act` takes `session`, `seq`, and `reply`. Stale `seq` values are
   no-ops returning the current frame.
 - An MCP session's frames after the first are compact, so keep each frame you are

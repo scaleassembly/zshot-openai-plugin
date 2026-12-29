@@ -76,7 +76,9 @@ A reply that does not parse is asked again with the reason appended.
   result comes back as JSON under `## Script Result` for that step only, so
   `NOTE` what you need (costs no step, up to 4 per step).
 - `SCROLL UP|DOWN|LEFT|RIGHT <px> [@eN]` / `SCROLL TO @e7` — scroll page,
-  element, or bring ref into view.
+  element, or bring ref into view. A panel marked `rows loaded` or `only partly
+  loaded` holds more than the frame lists: scroll it before deciding that a row
+  is missing.
 - `POINTER_DOWN` / `POINTER_MOVE` / `POINTER_UP` with `@eN` or `x:y` — hover
   and drag; use `WAIT` between down and up to hold.
 - `GOTO_URL https://example.com/page` — open an address in place of the page.
