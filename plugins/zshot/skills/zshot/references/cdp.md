@@ -19,6 +19,7 @@ zshot --cdp 127.0.0.1:9222
 
 CDP pages inherit `--cdp` render flags, proxy, and IP filter; each client sees
 only its own pages, prerendering is off, and WebDriver windows are emulated.
+`--cdp-allow-external-attachment` lets a client attach to another's page by ID.
 
 Recorded navigator scripts from `--navigator-captures-playwright` or
 `--navigator-captures-puppeteer` connect to `ZSHOT_CDP_URL` when set and exit
